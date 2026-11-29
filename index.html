@@ -304,6 +304,50 @@
       opacity: 1;
     }
 
+    .photo-switcher {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      display: flex;
+      gap: 5px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 3px 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .photo-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.70rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .photo-tab:hover {
+      color: var(--text-dark);
+    }
+
+    .photo-tab.active {
+      background: var(--text-dark);
+      color: #FFF;
+    }
+
+    .lightbox-thumbs {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px 16px;
+      background: #FFF;
+    }
+
     .card-body {
       padding: 22px 24px 24px;
       display: flex;
@@ -559,6 +603,7 @@
 
       .toolbar,
       .zoom-hint,
+      .photo-switcher,
       .btn-order,
       footer {
         display: none !important;
@@ -603,7 +648,7 @@
   <section class="toolbar">
     <div class="toolbar-inner">
       <div class="filter-pills" id="filterPills">
-        <button class="pill active" data-filter="all">Todas as Peças (15)</button>
+        <button class="pill active" data-filter="all">Todas as Peças (18)</button>
         <button class="pill" data-filter="Afro & Étnico">Afro & Étnico</button>
         <button class="pill" data-filter="Contemporâneo & Pop">Contemporâneo & Pop</button>
         <button class="pill" data-filter="Religioso & Devoção">Religioso & Devoção</button>
@@ -623,7 +668,7 @@
 
   <main class="container">
     <div class="catalog-meta">
-      <span id="resultCount">Exibindo <strong>15 peças</strong> disponíveis</span>
+      <span id="resultCount">Exibindo <strong>18 peças</strong> disponíveis</span>
       <span>Clique na foto para ampliar os detalhes</span>
     </div>
 
@@ -1162,6 +1207,136 @@
         </div>
       </article>
 
+      <article class="product-card" data-category="Natal & Sazonal"
+        data-title="garrafa iluminada — dupla face: papai noel & boneco de neve garrafa de vidro transparente com pintura artesanal dupla face: de um lado, simpático boneco de neve de gorro vermelho e cachecol listrado; do outro, alegre papai noel com gorro de corações e detalhes em relevo. topo com bola natalina vermelha espelhada, adorno de pelúcia com cartola xadrez e colar de contas verdes no gargalo, além de fio interno de micro leds com botão liga/desliga. natal & sazonal art-016">
+        <div class="card-image-wrap">
+          <span class="badge-code">ART-016</span>
+          <span class="badge-cat">Natal & Sazonal</span>
+          <img id="img-ART-016" src="images/ART-016_garrafa_boneco_neve_vermelho.jpg"
+            alt="Garrafa Iluminada — Dupla Face: Papai Noel & Boneco de Neve" loading="lazy"
+            onclick="openLightbox(this.src, 'Garrafa Iluminada — Dupla Face: Papai Noel & Boneco de Neve', 'ART-016', 'Preço sob consulta', [
+              {src: 'images/ART-016_garrafa_boneco_neve_vermelho.jpg', label: 'Boneco de Neve'},
+              {src: 'images/ART-016_garrafa_papai_noel.jpg', label: 'Papai Noel'},
+              {src: 'images/ART-016_garrafa_papai_noel_led.jpg', label: 'Com LED'}
+            ])">
+          <div class="photo-switcher">
+            <button type="button" class="photo-tab active" onclick="switchCardPhoto(this, 'img-ART-016', 'images/ART-016_garrafa_boneco_neve_vermelho.jpg')">Boneco de Neve</button>
+            <button type="button" class="photo-tab" onclick="switchCardPhoto(this, 'img-ART-016', 'images/ART-016_garrafa_papai_noel.jpg')">Papai Noel</button>
+            <button type="button" class="photo-tab" onclick="switchCardPhoto(this, 'img-ART-016', 'images/ART-016_garrafa_papai_noel_led.jpg')">Com LED</button>
+          </div>
+          <button class="zoom-hint"
+            onclick="openLightbox(document.getElementById('img-ART-016').src, 'Garrafa Iluminada — Dupla Face: Papai Noel & Boneco de Neve', 'ART-016', 'Preço sob consulta', [
+              {src: 'images/ART-016_garrafa_boneco_neve_vermelho.jpg', label: 'Boneco de Neve'},
+              {src: 'images/ART-016_garrafa_papai_noel.jpg', label: 'Papai Noel'},
+              {src: 'images/ART-016_garrafa_papai_noel_led.jpg', label: 'Com LED'}
+            ])"
+            title="Ampliar foto">🔍 Ampliar</button>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h3 class="product-title">Garrafa Iluminada — Dupla Face: Papai Noel & Boneco de Neve</h3>
+            <div class="product-price">Preço sob consulta</div>
+          </div>
+          <p class="product-desc">Garrafa de vidro transparente com pintura artesanal dupla face: de um lado, simpático Boneco de Neve de gorro vermelho e cachecol listrado; do outro, alegre Papai Noel com gorro de corações e detalhes em relevo. Topo coroado com bola natalina vermelha espelhada, adorno de pelúcia e colar de contas verdes no gargalo, com iluminação interna por fio de micro LEDs.</p>
+          <ul class="product-specs">
+            <li>Pintura artesanal temática dupla face (Papai Noel e Boneco de Neve)</li>
+            <li>Fio interno de micro LEDs de luz aconchegante com interruptor</li>
+            <li>Topo decorado com bola natalina vermelha espelhada e pelúcia</li>
+            <li>Gargalo ornamentado com colar de contas verdes peroladas</li>
+            <li>Peça decorativa 360° encantadora para decoração de Natal</li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn-order"
+              onclick="openOrderModal('ART-016', 'Garrafa Iluminada — Dupla Face: Papai Noel & Boneco de Neve', 'Preço sob consulta')">
+              Encomendar Peça
+            </button>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="product-card" data-category="Natal & Sazonal"
+        data-title="garrafa iluminada — gnomo natalino & boneco de neve dourado garrafa de vidro translúcido com pintura natalina dupla face temática: de um lado, boneco de neve com elegante cartola dourada com pedrarias verdes, bengala doce e laço festivo; do outro, encantador gnomo nórdico segurando um coração dourado metálico. topo com bola vermelha espelhada, gnomo de pelúcia, folhagem de pinheiro e gola ondulada dourada, iluminada por micro leds multicoloridos. natal & sazonal art-017">
+        <div class="card-image-wrap">
+          <span class="badge-code">ART-017</span>
+          <span class="badge-cat">Natal & Sazonal</span>
+          <img id="img-ART-017" src="images/ART-017_garrafa_boneco_neve_dourado.jpg"
+            alt="Garrafa Iluminada — Gnomo Natalino & Boneco de Neve Dourado" loading="lazy"
+            onclick="openLightbox(this.src, 'Garrafa Iluminada — Gnomo Natalino & Boneco de Neve Dourado', 'ART-017', 'Preço sob consulta', [
+              {src: 'images/ART-017_garrafa_boneco_neve_dourado.jpg', label: 'Boneco Dourado'},
+              {src: 'images/ART-017_garrafa_gnomo_natalino.jpg', label: 'Gnomo'},
+              {src: 'images/ART-017_garrafa_natalina_led_colorido.jpg', label: 'LED Colorido'}
+            ])">
+          <div class="photo-switcher">
+            <button type="button" class="photo-tab active" onclick="switchCardPhoto(this, 'img-ART-017', 'images/ART-017_garrafa_boneco_neve_dourado.jpg')">Boneco Dourado</button>
+            <button type="button" class="photo-tab" onclick="switchCardPhoto(this, 'img-ART-017', 'images/ART-017_garrafa_gnomo_natalino.jpg')">Gnomo</button>
+            <button type="button" class="photo-tab" onclick="switchCardPhoto(this, 'img-ART-017', 'images/ART-017_garrafa_natalina_led_colorido.jpg')">LED Colorido</button>
+          </div>
+          <button class="zoom-hint"
+            onclick="openLightbox(document.getElementById('img-ART-017').src, 'Garrafa Iluminada — Gnomo Natalino & Boneco de Neve Dourado', 'ART-017', 'Preço sob consulta', [
+              {src: 'images/ART-017_garrafa_boneco_neve_dourado.jpg', label: 'Boneco Dourado'},
+              {src: 'images/ART-017_garrafa_gnomo_natalino.jpg', label: 'Gnomo'},
+              {src: 'images/ART-017_garrafa_natalina_led_colorido.jpg', label: 'LED Colorido'}
+            ])"
+            title="Ampliar foto">🔍 Ampliar</button>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h3 class="product-title">Garrafa Iluminada — Gnomo Natalino & Boneco de Neve Dourado</h3>
+            <div class="product-price">Preço sob consulta</div>
+          </div>
+          <p class="product-desc">Garrafa de vidro translúcido com pintura natalina dupla face temática: de um lado, Boneco de Neve com elegante cartola dourada com pedrarias verdes, bengala doce e laço festivo; do outro, encantador Gnomo nórdico segurando um coração dourado metálico. O topo conta com bola vermelha espelhada, gnomo de pelúcia, folhagem de pinheiro e gola ondulada dourada, iluminada por micro LEDs multicoloridos.</p>
+          <ul class="product-specs">
+            <li>Pintura temática dupla face (Gnomo e Boneco de Neve)</li>
+            <li>Iluminação interna por fio de micro LEDs multicoloridos (RGB)</li>
+            <li>Topo com bola natalina, pelúcia, ramo de pinheiro e azevinho</li>
+            <li>Aplicações de pedrarias e acabamento ondulado dourado no gargalo</li>
+            <li>Destaque alegre e acolhedor para as noites e ceias de Natal</li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn-order"
+              onclick="openOrderModal('ART-017', 'Garrafa Iluminada — Gnomo Natalino & Boneco de Neve Dourado', 'Preço sob consulta')">
+              Encomendar Peça
+            </button>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="product-card" data-category="Contemporâneo & Pop"
+        data-title="kit dupla de garrafas — gatos estilizados & alça retrô charmoso conjunto com duas garrafas no formato anforeta/cantil com alça lateral ergonômica, em acabamento preto fosco texturizado e branco acetinado. ambas trazem pintura exclusiva de gatos estilosos usando chapéu com pena e gravata borboleta, cercados por flores, corações e borboletas em relevo. a peça preta é decorada com cordão de camurça mostarda e contas de madeira; a branca traz gargalo com listras verticais vermelhas e laços de fita de cetim. contemporâneo & pop art-018">
+        <div class="card-image-wrap">
+          <span class="badge-code">ART-018</span>
+          <span class="badge-cat">Contemporâneo & Pop</span>
+          <img src="images/ART-018_garrafas_gatos_decorativas.jpg"
+            alt="Kit Dupla de Garrafas — Gatos Estilizados & Alça Retrô" loading="lazy"
+            onclick="openLightbox(this.src, 'Kit Dupla de Garrafas — Gatos Estilizados & Alça Retrô', 'ART-018', 'Preço sob consulta')">
+          <button class="zoom-hint"
+            onclick="openLightbox(this.previousElementSibling.src, 'Kit Dupla de Garrafas — Gatos Estilizados & Alça Retrô', 'ART-018', 'Preço sob consulta')"
+            title="Ampliar foto">🔍 Ampliar</button>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h3 class="product-title">Kit Dupla de Garrafas — Gatos Estilizados & Alça Retrô</h3>
+            <div class="product-price">Preço sob consulta</div>
+          </div>
+          <p class="product-desc">Charmoso conjunto com duas garrafas no formato anforeta/cantil com alça lateral ergonômica, em acabamento preto fosco texturizado e branco acetinado. Ambas trazem pintura exclusiva de gatos estilosos usando chapéu com pena e gravata borboleta, cercados por flores, corações e borboletas em relevo. A peça preta é decorada com cordão de camurça mostarda e contas de madeira; a branca traz gargalo com listras verticais vermelhas e laços de fita de cetim.</p>
+          <ul class="product-specs">
+            <li>Conjunto exclusivo com 2 garrafas com alça lateral decorativa</li>
+            <li>Garrafa preta com amarração rústica em camurça mostarda e miçangas</li>
+            <li>Garrafa branca com detalhes em listras e laços duplos de cetim vermelho</li>
+            <li>Aplicações tridimensionais de borboletas, flores e corações</li>
+            <li>Rolhas de madeira com acabamento em pintura ouro metálico</li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn-order"
+              onclick="openOrderModal('ART-018', 'Kit Dupla de Garrafas — Gatos Estilizados & Alça Retrô', 'Preço sob consulta')">
+              Encomendar Peça
+            </button>
+          </div>
+        </div>
+      </article>
+
     </div>
   </main>
 
@@ -1181,6 +1356,7 @@
       <div class="lightbox-img-area">
         <img id="lightboxImg" src="" alt="Ampliação da peça">
       </div>
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
       <div class="lightbox-footer">
         <div>
           <span id="lightboxCode" style="font-size:0.78rem; font-weight:700; color:#5E5850;"></span>
@@ -1254,11 +1430,52 @@
 
     searchInput.addEventListener('input', filterCatalog);
 
-    function openLightbox(src, title, code, price) {
+        function switchCardPhoto(btn, targetImgId, newSrc) {
+      const imgEl = document.getElementById(targetImgId);
+      if (imgEl) {
+        imgEl.src = newSrc;
+      }
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.photo-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openLightbox(src, title, code, price, photos) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxTitle').textContent = title;
       document.getElementById('lightboxCode').textContent = code;
       document.getElementById('lightboxPrice').textContent = price;
+
+      const thumbsContainer = document.getElementById('lightboxThumbs');
+      thumbsContainer.innerHTML = '';
+      if (photos && photos.length > 1) {
+        photos.forEach(ph => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'photo-tab' + (ph.src === src ? ' active' : '');
+          btn.textContent = ph.label;
+          btn.onclick = () => {
+            document.getElementById('lightboxImg').src = ph.src;
+            thumbsContainer.querySelectorAll('.photo-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const cardImg = document.getElementById('img-' + code);
+            if (cardImg) {
+              cardImg.src = ph.src;
+              const card = cardImg.closest('.product-card');
+              if (card) {
+                card.querySelectorAll('.photo-tab').forEach(b => {
+                  b.classList.toggle('active', b.textContent === ph.label);
+                });
+              }
+            }
+          };
+          thumbsContainer.appendChild(btn);
+        });
+        thumbsContainer.style.display = 'flex';
+      } else {
+        thumbsContainer.style.display = 'none';
+      }
+
       document.getElementById('lightboxModal').classList.add('open');
     }
 
